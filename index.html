@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepsy | هدايا مخصّصة للأطفال</title>
+<meta name="description" content="كتاب تلوين باسم وصورة طفلك، ماجنت صور للثلاجة، وقلادة مرآة للعربية. الدفع كاش عند الاستلام والتوصيل لكل مصر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FFF6EC; --peach:#FFE8D6; --navy:#1E2A4A; --pink:#FF7A9E; --yellow:#FFE066;
+  --ink-soft:#7C7367; --line:#F0E3D2;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Cairo',system-ui,-apple-system,sans-serif;background:var(--cream);color:var(--navy);line-height:1.7;direction:rtl;text-align:right}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+h1,h2,h3{margin:0}
+/* header */
+.hd{background:#fff;border-bottom:1px solid #F2E4D3;position:sticky;top:0;z-index:20}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;padding:12px 18px}
+.logo{font-weight:800;font-size:26px;letter-spacing:.5px}
+.logo i{font-style:normal;color:var(--pink)}
+.hd .tag{font-size:13px;color:#8A7F72}
+.hd .mini{display:none;background:var(--yellow);color:var(--navy);font-weight:800;font-size:14px;padding:8px 16px;border-radius:999px;text-decoration:none;border:2px solid #F5D547}
+/* hero */
+.hero{background:var(--peach);padding:38px 0 44px}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:34px;align-items:center}
+h1{font-size:38px;line-height:1.35;font-weight:800;margin-bottom:14px}
+.sub{font-size:18px;font-weight:700;color:var(--pink);margin:0 0 22px}
+.btn{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:800;font-size:17px;padding:14px 34px;border-radius:999px;text-decoration:none;border:2px solid #F5D547;box-shadow:0 6px 16px rgba(30,42,74,.12);cursor:pointer;font-family:inherit}
+.btn:hover{background:#FFD93B}
+.hero img{border-radius:22px;box-shadow:0 14px 34px rgba(30,42,74,.16)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{background:#FFDCE6;color:#B23B63;border:1px solid #FFC0D1;font-size:14px;font-weight:700;padding:8px 16px;border-radius:999px}
+/* products */
+section{padding:46px 0 10px}
+h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
+.lead{text-align:center;color:var(--ink-soft);font-size:15px;margin:0 0 30px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column;box-shadow:0 8px 22px rgba(30,42,74,.06)}
+.card .pic{border-radius:14px;overflow:hidden;background:var(--cream);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center}
+.card .pic img{width:100%;height:100%;object-fit:cover}
+.card h3{font-size:18px;font-weight:800;margin:14px 0 6px}
+.card p{font-size:14px;color:var(--ink-soft);margin:0 0 12px;flex:1}
+.price{font-size:20px;font-weight:800;margin-bottom:12px}
+.price small{font-size:13px;font-weight:600;color:#8A7F72}
+.card .btn{text-align:center;padding:12px 18px;font-size:16px;width:100%}
+/* gallery */
+.gal{display:flex;gap:14px;overflow-x:auto;padding:6px 2px 18px;scroll-snap-type:x mandatory}
+.gal img{height:260px;width:auto;border-radius:14px;border:1px solid var(--line);background:#fff;scroll-snap-align:center;box-shadow:0 6px 16px rgba(30,42,74,.08)}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:8px}
+.step{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center}
+.step .n{width:42px;height:42px;border-radius:50%;background:var(--peach);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:18px}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--ink-soft);margin:0}
+/* order */
+.order{background:var(--peach);border-radius:26px;padding:28px 22px;margin:20px 0 10px}
+.order h2{text-align:right;margin-bottom:4px}
+.order .lead{text-align:right;margin-bottom:20px}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+.pick label{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;display:flex;gap:10px;align-items:center;cursor:pointer;transition:.15s}
+.pick label:hover{border-color:#FFC0D1}
+.pick input{accent-color:var(--pink);width:18px;height:18px;flex:none}
+.pick img{width:54px;height:54px;border-radius:10px;object-fit:cover;flex:none}
+.pick .t{display:block;font-weight:800;font-size:14px;line-height:1.3}
+.pick .p{display:block;font-size:13px;color:var(--ink-soft);font-weight:700}
+.pick label:has(input:checked){border-color:var(--pink);background:#FFF4F7;box-shadow:0 6px 18px rgba(255,122,158,.18)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field{margin-bottom:14px}
+.field label{display:block;font-weight:700;font-size:14px;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;font-family:inherit;font-size:15px;padding:12px 14px;border:2px solid #F3E1CE;border-radius:12px;background:#fff;color:var(--navy);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--pink)}
+.field textarea{min-height:84px;resize:vertical}
+.total{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:14px 18px;margin:6px 0 16px;font-weight:800}
+.total .amt{font-size:24px}
+.total small{font-weight:600;color:var(--ink-soft);font-size:13px;display:block}
+.submit{width:100%;font-size:18px;padding:16px}
+.hint{font-size:13px;color:#8A7F72;margin-top:10px;text-align:center}
+.done{display:none;background:#fff;border:2px solid #B7E4C7;border-radius:18px;padding:22px;text-align:center;margin-top:16px}
+.done h3{font-size:20px;margin-bottom:8px}
+.done p{font-size:15px;color:var(--ink-soft);margin:0 0 14px}
+/* footer */
+.foot{background:var(--navy);color:#EAE6DF;margin-top:44px;padding:30px 0}
+.foot .wrap{display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between}
+.foot .brand{font-weight:800;font-size:22px;color:#fff}
+.foot .brand i{font-style:normal;color:var(--pink)}
+.foot .note{font-size:13px;color:#B9C0D4;margin-top:4px}
+.wa{display:inline-flex;align-items:center;gap:10px;background:#25D366;color:#0B2E1B;font-weight:800;font-size:16px;padding:13px 24px;border-radius:999px;text-decoration:none}
+.wa svg{width:22px;height:22px;fill:#0B2E1B}
+.copy{text-align:center;font-size:12px;color:#8E97AE;padding:14px 0 0}
+/* sticky bar */
+.sticky{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(30,42,74,.10);padding:10px 14px;display:none;align-items:center;justify-content:space-between;gap:12px;z-index:30}
+.sticky .s{font-size:13px;color:var(--ink-soft);font-weight:700}
+.sticky .s b{display:block;font-size:15px;color:var(--navy)}
+.sticky .btn{padding:12px 22px;font-size:15px}
+@media (max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;gap:22px}
+  h1{font-size:29px}
+  .sub{font-size:16px}
+  .cards,.steps,.pick{grid-template-columns:1fr}
+  .hero{padding:26px 0 30px}
+  .foot .wrap{flex-direction:column;align-items:flex-start}
+  .hd .tag{display:none}
+  .hd .mini{display:inline-block}
+  .gal img{height:210px}
+  .sticky{display:flex}
+  body{padding-bottom:74px}
+}
+</style>
+</head>
+<body>
+
+<div class="hd"><div class="wrap">
+  <div class="logo">Keep<i>sy</i></div>
+  <div class="tag">هدايا مخصّصة للأطفال</div>
+  <a class="mini" href="#order">اطلب دلوقتي</a>
+</div></div>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>خلي طفلك بطل كتاب التلوين</h1>
+    <p class="sub">باسمه وصورته &bull; A5 &bull; 30 صفحة &bull; من 100 جنيه</p>
+    <a class="btn" href="#order">اطلب دلوقتي</a>
+    <div class="chips"><span class="chip">الدفع كاش عند الاستلام</span><span class="chip">توصيل لكل مصر</span></div>
+  </div>
+  <div><img src="hero.png" alt="أم وطفلها مع كتاب تلوين مخصّص"></div>
+</div></div>
+
+<section><div class="wrap">
+  <h2>منتجاتنا</h2>
+  <p class="lead">كل منتج بنجهزه مخصوص لطفلك</p>
+  <div class="cards">
+    <div class="card">
+      <div class="pic"><img src="book.jpg" alt="كتاب تلوين مخصّص باسم وصورة الطفل"></div>
+      <h3>كتاب تلوين باسم وصورة طفلك</h3>
+      <p>A5 &bull; 30 صفحة تلوين، الغلاف والصفحات باسم طفلك وصورته.</p>
+      <div class="price">200 <small>جنيه</small></div>
+      <button class="btn" data-pick="book">اطلبيه</button>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="magnets.jpg" alt="ماجنت صور على باب الثلاجة"></div>
+      <h3>ماجنت صور للثلاجة</h3>
+      <p>5 صور كبيرة بجودة عالية على باب الثلاجة، بتفضل زي ما هي.</p>
+      <div class="price">300 <small>جنيه</small></div>
+      <button class="btn" data-pick="magnets">اطلبيه</button>
+    </div>
+    <div class="card">
+      <div class="pic"><img src="pendant.jpg" alt="قلادة مرآة للعربية بصورة الطفل"></div>
+      <h3>قلادة مرآة للعربية</h3>
+      <p>قلادة أكريليك بصورة طفلك، معلّقة بحبل وخرز خشبي.</p>
+      <div class="price">100 <small>جنيه</small></div>
+      <button class="btn" data-pick="pendant">اطلبيها</button>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>شوف الكتاب من جوه</h2>
+  <p class="lead">صفحات من كتاب تلوين حقيقي — اسحب بالجنب تشوف الباقي</p>
+  <div class="gal">
+    <img src="page-02.jpg" alt="صفحة من الكتاب">
+    <img src="page-03.jpg" alt="صفحة من الكتاب">
+    <img src="page-04.jpg" alt="صفحة من الكتاب">
+    <img src="book.jpg" alt="غلاف الكتاب">
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>بنطلب إزاي؟</h2>
+  <p class="lead">3 خطوات وخلاص</p>
+  <div class="steps">
+    <div class="step"><div class="n">1</div><h3>اختار المنتج</h3><p>كتاب، ماجنت، ولا قلادة — والاختيار تحت في الفورم.</p></div>
+    <div class="step"><div class="n">2</div><h3>اكتب بياناتك</h3><p>الاسم، رقم الواتساب، المحافظة، المدينة، والعنوان بالتفصيل.</p></div>
+    <div class="step"><div class="n">3</div><h3>ابعتلنا الصور</h3><p>بعد الطلب هنكلمك على الواتساب وتبعتلنا صور الطفل.</p></div>
+  </div>
+</div></section>
+
+<section id="order"><div class="wrap">
+  <div class="order">
+    <h2>اطلب دلوقتي</h2>
+    <p class="lead">الدفع كاش عند الاستلام &bull; التوصيل لكل مصر</p>
+
+    <form id="orderForm" novalidate>
+      <div class="pick">
+        <label><input type="radio" name="product" value="book" checked><img src="book.jpg" alt=""><span><span class="t">كتاب تلوين</span><span class="p">200 جنيه</span></span></label>
+        <label><input type="radio" name="product" value="magnets"><img src="magnets.jpg" alt=""><span><span class="t">ماجنت صور</span><span class="p">300 جنيه</span></span></label>
+        <label><input type="radio" name="product" value="pendant"><img src="pendant.jpg" alt=""><span><span class="t">قلادة مرآة</span><span class="p">100 جنيه</span></span></label>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label for="f-name">الاسم بالكامل</label><input id="f-name" name="name" required autocomplete="name" placeholder="اسمك زي ما تحب نناديك"></div>
+        <div class="field"><label for="f-phone">رقم الموبايل (واتساب)</label><input id="f-phone" name="phone" required inputmode="tel" autocomplete="tel" placeholder="01xxxxxxxxx"></div>
+      </div>
+
+      <div class="grid2">
+        <div class="field"><label for="f-gov">المحافظة</label>
+          <select id="f-gov" name="governorate" required>
+            <option value="">اختار المحافظة</option>
+            <option>القاهرة</option><option>الجيزة</option><option>الإسكندرية</option><option>القليوبية</option>
+            <option>الدقهلية</option><option>الشرقية</option><option>المنوفية</option><option>الغربية</option>
+            <option>البحيرة</option><option>كفر الشيخ</option><option>دمياط</option><option>بورسعيد</option>
+            <option>الإسماعيلية</option><option>السويس</option><option>شمال سيناء</option><option>جنوب سيناء</option>
+            <option>الفيوم</option><option>بني سويف</option><option>المنيا</option><option>أسيوط</option>
+            <option>سوهاج</option><option>قنا</option><option>الأقصر</option><option>أسوان</option>
+            <option>البحر الأحمر</option><option>الوادي الجديد</option><option>مطروح</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-city">المدينة / المنطقة</label><input id="f-city" name="city" required placeholder="مثال: مدينة نصر"></div>
+      </div>
+
+      <div class="field"><label for="f-addr">العنوان بالتفصيل</label><textarea id="f-addr" name="address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، وأي علامة تسهّل الوصول"></textarea></div>
+
+      <div class="total"><div><small>الإجمالي (الدفع كاش عند الاستلام)</small><span class="amt" id="amt">200 جنيه</span></div><span class="chip">توصيل لكل مصر</span></div>
+
+      <button class="btn submit" type="submit" id="sendBtn">أكّد الطلب</button>
+      <p class="hint">بالضغط على «أكّد الطلب» هنفتحلك واتساب برسالة فيها طلبك جاهزة، تبعتلها وخلاص.</p>
+    </form>
+
+    <div class="done" id="done">
+      <h3>طلبك جاهز ✨</h3>
+      <p>فتحنا واتساب برسالة فيها طلبك — ابعت الرسالة وهنأكد معاك على نفس الرقم.</p>
+      <a class="wa" id="waAgain" href="#">افتح واتساب تاني</a>
+    </div>
+  </div>
+</div></section>
+
+<div class="foot"><div class="wrap">
+  <div><div class="brand">Keep<i>sy</i></div><div class="note">الدفع كاش عند الاستلام &bull; توصيل لكل مصر</div></div>
+  <a class="wa" href="https://wa.me/201063000942"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.6 4.4 1.8 6.2L4 29l8-2.1c1.7.9 3.7 1.4 5.8 1.4h.2C24.6 28.3 30 22.9 30 16.3 30 8.9 23.4 3 16 3zm0 23c-1.9 0-3.7-.5-5.2-1.4l-.4-.2-4.7 1.2 1.3-4.6-.3-.4A11 11 0 0 1 5 15c0-6.1 5-11 11-11s11 4.9 11 11-5 11-11 11zm6.2-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.5-.3z"/></svg>كلمينا واتساب</a>
+</div><div class="copy">Keepsy &copy; 2026</div></div>
+
+<div class="sticky">
+  <div class="s">اختيارك<b id="stickyName">كتاب تلوين — 200 جنيه</b></div>
+  <a class="btn" href="#order">اطلب دلوقتي</a>
+</div>
+
+<script>
+// ====== إعدادات ======
+var ORDER_WHATSAPP = '201063000942';         // رقم واتساب الطلبات
+var ORDER_EMAIL    = 'abdelazizmansour31@gmail.com';                      // ايميل استقبال الطلبات (FormSubmit) — يتحدد بعد تأكيد الايميل
+var PRODUCTS = {
+  book:    {name:'كتاب تلوين باسم وصورة طفلك', price:200},
+  magnets: {name:'ماجنت صور للثلاجة (5 صور)',  price:300},
+  pendant: {name:'قلادة مرآة للعربية',          price:100}
+};
+
+var form = document.getElementById('orderForm');
+var amt = document.getElementById('amt');
+var stickyName = document.getElementById('stickyName');
+
+function selected(){
+  var r = form.querySelector('input[name=product]:checked');
+  return PRODUCTS[r ? r.value : 'book'];
+}
+function refresh(){
+  var p = selected();
+  amt.textContent = p.price + ' جنيه';
+  stickyName.textContent = p.name.split(' ').slice(0,2).join(' ') + ' — ' + p.price + ' جنيه';
+}
+form.querySelectorAll('input[name=product]').forEach(function(r){
+  r.addEventListener('change', refresh);
+});
+refresh();
+
+document.querySelectorAll('[data-pick]').forEach(function(b){
+  b.addEventListener('click', function(){
+    var v = b.getAttribute('data-pick');
+    var r = form.querySelector('input[name=product][value=' + v + ']');
+    if (r){ r.checked = true; refresh(); }
+    document.getElementById('order').scrollIntoView({behavior:'smooth'});
+    setTimeout(function(){ document.getElementById('f-name').focus(); }, 500);
+  });
+});
+
+function buildMessage(d){
+  var p = PRODUCTS[d.product];
+  return 'طلب جديد من موقع Keepsy\n'
+    + '--------------------\n'
+    + 'المنتج: ' + p.name + '\n'
+    + 'السعر: ' + p.price + ' جنيه (كاش عند الاستلام)\n'
+    + 'الاسم: ' + d.name + '\n'
+    + 'واتساب: ' + d.phone + '\n'
+    + 'المحافظة: ' + d.governorate + '\n'
+    + 'المدينة: ' + d.city + '\n'
+    + 'العنوان: ' + d.address + '\n'
+    + '--------------------\n'
+    + 'التوصيل لكل مصر';
+}
+
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+  var elName = document.getElementById('f-name'), elPhone = document.getElementById('f-phone'),
+      elGov = document.getElementById('f-gov'), elCity = document.getElementById('f-city'),
+      elAddr = document.getElementById('f-addr');
+  var d = {
+    product: (form.querySelector('input[name=product]:checked')||{}).value || 'book',
+    name: elName.value.trim(),
+    phone: elPhone.value.trim(),
+    governorate: elGov.value,
+    city: elCity.value.trim(),
+    address: elAddr.value.trim()
+  };
+  if (!d.name){ alert('اكتب الاسم بالكامل'); elName.focus(); return; }
+  if (!/^01[0-9]{9}$/.test(d.phone.replace(/[^0-9]/g,''))){ alert('رقم الموبايل لازم يبقى 11 رقم ويبدأ بـ 01'); elPhone.focus(); return; }
+  if (!d.governorate){ alert('اختار المحافظة'); elGov.focus(); return; }
+  if (!d.city){ alert('اكتب المدينة أو المنطقة'); elCity.focus(); return; }
+  if (d.address.length < 8){ alert('اكتب العنوان بالتفصيل'); elAddr.focus(); return; }
+
+  var msg = buildMessage(d);
+  var wa = 'https://wa.me/' + ORDER_WHATSAPP + '?text=' + encodeURIComponent(msg);
+
+  // نسخة بالايميل (لو الإيميل متظبط) — مش بتوقف الطلب لو فشلت
+  if (ORDER_EMAIL){
+    try{
+      fetch('https://formsubmit.co/ajax/' + ORDER_EMAIL, {
+        method:'POST',
+        headers:{'Content-Type':'application/json','Accept':'application/json'},
+        body: JSON.stringify({
+          _subject:'طلب جديد من Keepsy — ' + PRODUCTS[d.product].name,
+          المنتج: PRODUCTS[d.product].name,
+          السعر: PRODUCTS[d.product].price + ' جنيه',
+          الاسم: d.name, واتساب: d.phone, المحافظة: d.governorate, المدينة: d.city, العنوان: d.address
+        })
+      }).catch(function(){});
+    }catch(err){}
+  }
+
+  window.open(wa, '_blank');
+  document.getElementById('waAgain').href = wa;
+  form.style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('done').scrollIntoView({behavior:'smooth', block:'center'});
+});
+</script>
+</body>
+</html>

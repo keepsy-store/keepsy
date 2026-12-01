@@ -81,6 +81,11 @@ h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
 .field textarea{min-height:84px;resize:vertical}
 .total{display:flex;align-items:center;justify-content:space-between;background:#fff;border-radius:16px;padding:14px 18px;margin:6px 0 16px;font-weight:800}
 .total .amt{font-size:24px}
+.sumbox{background:#fff;border-radius:16px;padding:12px 18px;margin:6px 0 0;font-size:15px}
+.sumbox .row{display:flex;justify-content:space-between;padding:4px 0}
+.sumbox .row span{color:var(--ink-soft);font-weight:600}
+.sumbox .row b{font-weight:800}
+.sumbox+.total{margin-top:8px}
 .total small{font-weight:600;color:var(--ink-soft);font-size:13px;display:block}
 .submit{width:100%;font-size:18px;padding:16px}
 .hint{font-size:13px;color:#8A7F72;margin-top:10px;text-align:center}
@@ -130,7 +135,6 @@ h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
 <div class="hero"><div class="wrap">
   <div>
     <h1>خلي طفلك بطل كتاب التلوين</h1>
-    <p class="sub">باسمه وصورته &bull; A5 &bull; 30 صفحة &bull; من 100 جنيه</p>
     <a class="btn" href="#order">اطلب دلوقتي</a>
     <div class="chips"><span class="chip">الدفع كاش عند الاستلام</span><span class="chip">توصيل لكل مصر</span></div>
   </div>
@@ -144,7 +148,7 @@ h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
     <div class="card">
       <div class="pic"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-k="book.jpg" alt="كتاب تلوين مخصّص باسم وصورة الطفل"></div>
       <h3>كتاب تلوين باسم وصورة طفلك</h3>
-      <p>A5 &bull; 30 صفحة تلوين، الغلاف والصفحات باسم طفلك وصورته.</p>
+      <p>A5 &bull; 20 صفحة تلوين، الغلاف والصفحات باسم طفلك وصورته.</p>
       <div class="price">200 <small>جنيه</small></div>
       <button class="btn" data-pick="book">اطلبيه</button>
     </div>
@@ -221,6 +225,7 @@ h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
 
       <div class="field"><label for="f-addr">العنوان بالتفصيل</label><textarea id="f-addr" name="address" required placeholder="الشارع، رقم العمارة، الدور، الشقة، وأي علامة تسهّل الوصول"></textarea></div>
 
+      <div class="sumbox"><div class="row"><span>سعر المنتج</span><b id="sumProd">200 جنيه</b></div><div class="row"><span>الشحن</span><b id="sumShip">اختار المحافظة</b></div></div>
       <div class="total"><div><small>الإجمالي (الدفع كاش عند الاستلام)</small><span class="amt" id="amt">200 جنيه</span></div><span class="chip">توصيل لكل مصر</span></div>
 
       <button class="btn submit" type="submit" id="sendBtn">أكّد الطلب</button>
@@ -244,7 +249,7 @@ h2{font-size:27px;font-weight:800;margin-bottom:6px;text-align:center}
 <div class="foot"><div class="wrap">
   <div><div class="brand">Keep<i>sy</i></div><div class="note">الدفع كاش عند الاستلام &bull; توصيل لكل مصر</div></div>
   <a class="wa" href="https://wa.me/201063000942"><svg viewBox="0 0 32 32"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.3.6 4.4 1.8 6.2L4 29l8-2.1c1.7.9 3.7 1.4 5.8 1.4h.2C24.6 28.3 30 22.9 30 16.3 30 8.9 23.4 3 16 3zm0 23c-1.9 0-3.7-.5-5.2-1.4l-.4-.2-4.7 1.2 1.3-4.6-.3-.4A11 11 0 0 1 5 15c0-6.1 5-11 11-11s11 4.9 11 11-5 11-11 11zm6.2-8.2c-.3-.2-2-1-2.3-1.1-.3-.1-.5-.2-.8.2s-.9 1.1-1.1 1.3c-.2.2-.4.3-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.3c.2.2 2.4 3.7 5.9 5.1.8.3 1.5.5 2 .7.8.3 1.6.2 2.2.1.7-.1 2-.8 2.3-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.5-.3z"/></svg>كلمينا واتساب</a>
-</div><div class="copy">Keepsy &copy; 2026 &bull; نسخة 5</div></div>
+</div><div class="copy">Keepsy &copy; 2026 &bull; نسخة 6</div></div>
 
 <div class="sticky">
   <div class="s">اختيارك<b id="stickyName">كتاب تلوين — 200 جنيه</b></div>
@@ -269,11 +274,20 @@ function selected(){
   var r = form.querySelector('input[name=product]:checked');
   return PRODUCTS[r ? r.value : 'book'];
 }
+function shipFor(g){
+  if (!g) return null;
+  return (g === 'القاهرة' || g === 'الجيزة') ? 60 : 120;
+}
 function refresh(){
   var p = selected();
-  amt.textContent = p.price + ' جنيه';
-  stickyName.textContent = p.name.split(' ').slice(0,2).join(' ') + ' — ' + p.price + ' جنيه';
+  var s = shipFor(document.getElementById('f-gov').value);
+  var total = p.price + (s || 0);
+  document.getElementById('sumProd').textContent = p.price + ' جنيه';
+  document.getElementById('sumShip').textContent = (s === null) ? 'اختار المحافظة' : (s + ' جنيه');
+  amt.textContent = total + ' جنيه';
+  stickyName.textContent = p.name.split(' ').slice(0,2).join(' ') + ' — ' + total + ' جنيه';
 }
+document.getElementById('f-gov').addEventListener('change', refresh);
 form.querySelectorAll('input[name=product]').forEach(function(r){
   r.addEventListener('change', refresh);
 });
@@ -294,7 +308,9 @@ function buildMessage(d){
   return 'طلب جديد من موقع Keepsy\n'
     + '--------------------\n'
     + 'المنتج: ' + p.name + '\n'
-    + 'السعر: ' + p.price + ' جنيه (كاش عند الاستلام)\n'
+    + 'سعر المنتج: ' + p.price + ' جنيه\n'
+    + 'الشحن: ' + shipFor(d.governorate) + ' جنيه\n'
+    + 'الإجمالي: ' + (p.price + shipFor(d.governorate)) + ' جنيه (كاش عند الاستلام)\n'
     + 'الاسم: ' + d.name + '\n'
     + 'واتساب: ' + d.phone + '\n'
     + 'المحافظة: ' + d.governorate + '\n'
@@ -354,7 +370,9 @@ form.addEventListener('submit', function(e){
     _template: 'table',
     _captcha: 'false',
     'المنتج': p.name,
-    'السعر': p.price + ' جنيه (كاش عند الاستلام)',
+    'سعر المنتج': p.price + ' جنيه',
+    'الشحن': shipFor(d.governorate) + ' جنيه',
+    'الإجمالي': (p.price + shipFor(d.governorate)) + ' جنيه (كاش عند الاستلام)',
     'الاسم': d.name,
     'واتساب': d.phone,
     'المحافظة': d.governorate,
@@ -389,4 +407,4 @@ var IMG={"hero.jpg": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAw
 document.querySelectorAll('img[data-k]').forEach(function(el){var k=el.getAttribute('data-k'); if(IMG[k]) el.src=IMG[k];});
 </script>
 </body>
-         </html>
+  </html>
